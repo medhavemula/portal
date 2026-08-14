@@ -11,9 +11,6 @@ interface DiscoverDestinationsGridProps {
   journeyDestinationIds: string[];
 }
 
-// Single destination card. Image resolution is self-healing: it test-loads
-// the real photo in the browser and swaps to a working fallback (down to a
-// zero-network embedded SVG) if it errors, so this card can never render blank.
 const DestinationCard: React.FC<{
   dest: Destination;
   idx: number;
@@ -23,9 +20,6 @@ const DestinationCard: React.FC<{
   onAddToJourney: (dest: Destination) => void;
 }> = ({ dest, idx, country, inJourney, onSelectDestination, onAddToJourney }) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  // Lazy-loaded: the photo only starts downloading once this card is
-  // about to scroll into view, so a country's whole destination set
-  // doesn't fetch every photo up front.
   const bgImageUrl = useReliableImageUrl(dest.image, dest.slug, cardRef);
 
   return (
@@ -64,17 +58,17 @@ const DestinationCard: React.FC<{
 
       {/* Bottom Editorial Content */}
       <div className="relative z-10 space-y-2">
-        <span className="text-[10px] font-mono text-sky-400 uppercase tracking-widest block">
+        <span className="text-[11px] font-mono text-sky-400 uppercase tracking-wider block font-medium">
           0{idx + 1} / {dest.region || country.name}
         </span>
-        <h3 className="text-2xl font-display font-bold text-white uppercase tracking-tight leading-none group-hover:text-sky-300 transition-colors">
+        <h3 className="text-2xl md:text-3xl font-serif font-semibold text-white tracking-tight leading-tight group-hover:text-sky-300 transition-colors">
           {dest.name}
         </h3>
         <p className="text-xs font-sans text-slate-300 line-clamp-2 leading-relaxed">
           {dest.shortDescription}
         </p>
-        <div className="pt-3 flex items-center gap-2 text-[11px] font-mono text-sky-400 group-hover:translate-x-1 transition-transform">
-          <span>EXPLORE DESTINATION</span>
+        <div className="pt-2 flex items-center gap-2 text-xs font-sans font-semibold tracking-wider text-sky-400 group-hover:translate-x-1 transition-transform">
+          <span>Explore Destination</span>
           <span>→</span>
         </div>
       </div>
@@ -104,18 +98,18 @@ export const DiscoverDestinationsGrid: React.FC<DiscoverDestinationsGridProps> =
   };
 
   return (
-    <section id="discover-grid" className="w-full py-20 px-8 max-w-7xl mx-auto">
+    <section id="discover-grid" className="w-full py-16 px-4 md:px-8 max-w-7xl mx-auto">
       {/* Header matching reference image: DISCOVER [COUNTRY] */}
-      <div className="flex items-end justify-between mb-12 border-b border-white/10 pb-6">
+      <div className="flex items-end justify-between mb-10 border-b border-white/10 pb-6">
         <div>
-          <span className="text-xs font-mono text-sky-400 tracking-[0.3em] uppercase block mb-2">
-            CURATED EXPLORATION
+          <span className="text-xs font-sans font-semibold text-sky-400 tracking-wider uppercase block mb-2">
+            Curated Exploration
           </span>
-          <h2 className="text-4xl md:text-5xl font-display font-extrabold text-white uppercase tracking-tight">
-            DISCOVER {country.name}
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-semibold text-white tracking-tight">
+            Discover {country.name}
           </h2>
-          <p className="text-sm font-sans text-slate-400 mt-2 max-w-xl">
-            Iconic places that define {country.name}.
+          <p className="text-sm md:text-base font-sans text-slate-300 mt-2 max-w-xl">
+            Iconic landmarks and historic places defining {country.name}.
           </p>
         </div>
 
@@ -138,7 +132,7 @@ export const DiscoverDestinationsGrid: React.FC<DiscoverDestinationsGridProps> =
         </div>
       </div>
 
-      {/* Editorial Horizontal Destination Cards Matching Reference Image */}
+      {/* Editorial Horizontal Destination Cards */}
       <div
         ref={scrollRef}
         className="flex gap-6 overflow-x-auto pb-8 scrollbar-none snap-x snap-mandatory"
@@ -159,4 +153,3 @@ export const DiscoverDestinationsGrid: React.FC<DiscoverDestinationsGridProps> =
     </section>
   );
 };
-

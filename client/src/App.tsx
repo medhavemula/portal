@@ -248,24 +248,24 @@ export const App: React.FC = () => {
               transition={{ duration: 0.9 }}
               className="space-y-4"
             >
-              <span className="text-[11px] font-mono uppercase tracking-[0.4em] text-sky-400 font-semibold block">
-                INTERACTIVE 3D EXPERIENCE
+              <span className="text-[11px] font-sans uppercase tracking-wider text-sky-400 font-semibold block">
+                Interactive 3D Spatial Experience
               </span>
-              <h1 className="text-2xl md:text-3xl font-serif text-slate-100 tracking-wide font-light leading-tight">
-                EXPLORE THE WORLD.<br />
-                <span className="font-sans font-extrabold uppercase tracking-tight text-white">BEYOND MAPS.</span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-white tracking-tight font-semibold leading-tight text-shadow-subtle">
+                Explore the World.<br />
+                <span className="text-sky-300 font-normal italic">Beyond Maps.</span>
               </h1>
-              <p className="text-slate-400 font-serif text-xs md:text-sm leading-relaxed max-w-xs">
-                Choose a place. Enter its world.
+              <p className="text-slate-300 font-sans text-xs md:text-sm leading-relaxed max-w-xs">
+                Choose a place. Enter its world. Explore iconic destinations.
               </p>
 
               {/* EXPLORE NOW Button */}
               <div className="pt-2">
                 <button
                   onClick={() => handleSelectCountry(countries[0])}
-                  className="px-6 py-2.5 rounded-full bg-white/10 hover:bg-sky-500/20 text-white font-semibold text-xs uppercase tracking-widest border border-white/20 hover:border-sky-400/60 shadow-2xl transition-all flex items-center gap-3 group"
+                  className="px-6 py-3 rounded-full bg-white/10 hover:bg-sky-500/20 text-white font-semibold text-xs font-sans uppercase tracking-wider border border-white/20 hover:border-sky-400/60 shadow-2xl transition-all flex items-center gap-3 group"
                 >
-                  <span>EXPLORE NOW</span>
+                  <span>Explore Now</span>
                   <span className="group-hover:translate-x-1 transition-transform">→</span>
                 </button>
               </div>

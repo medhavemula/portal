@@ -168,10 +168,10 @@ export const SpatialEnvironment: React.FC<SpatialEnvironmentProps> = ({
               )}
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight text-white mb-3 uppercase drop-shadow-md">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-semibold tracking-tight text-white mb-3 text-shadow-subtle">
               {country.name}
             </h1>
-            <p className="text-sm sm:text-base md:text-lg font-serif text-slate-200 font-normal leading-relaxed mb-6 max-w-2xl">
+            <p className="text-base sm:text-lg md:text-xl font-sans text-slate-200 font-normal leading-relaxed mb-6 max-w-2xl">
               {country.tagline}
             </p>
 

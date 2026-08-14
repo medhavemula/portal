@@ -10,48 +10,59 @@
   body {
     background-color: #06070a;
     color: #f1f5f9;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
     margin: 0;
     padding: 0;
   }
+
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
 }
 
 .font-serif {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
 .font-display {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
 }
 
-/* Glassmorphism utilities */
+.font-sans {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Refined Glassmorphism utilities */
 .glass-panel {
-  background: rgba(13, 15, 24, 0.65);
+  background: rgba(11, 14, 23, 0.7);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .glass-pill:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   border-color: rgba(56, 189, 248, 0.4);
 }
 
-/* Text glow & gradients */
-.text-glow-sky {
-  text-shadow: 0 0 24px rgba(56, 189, 248, 0.4);
-}
-
-.text-glow-warm {
-  text-shadow: 0 0 24px rgba(245, 158, 11, 0.3);
+/* Subtle, natural readability shadow -- no artificial glow */
+.text-shadow-subtle {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
 /* Depth blur layers */

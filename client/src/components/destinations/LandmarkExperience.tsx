@@ -45,14 +45,14 @@ export const LandmarkExperience: React.FC<LandmarkExperienceProps> = ({
           className="absolute inset-0 bg-cover bg-center filter brightness-[0.95] contrast-[1.03]"
           style={{ backgroundImage: `url(${imgSrc})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#06070a]/80 via-[#06070a]/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#06070a]/90 via-[#06070a]/30 to-transparent" />
       </div>
 
       {/* 2. Top Header Navigation */}
-      <header className="absolute top-0 inset-x-0 z-30 p-8 flex items-center justify-between pointer-events-none">
+      <header className="absolute top-0 inset-x-0 z-30 p-4 md:p-8 flex items-center justify-between pointer-events-none">
         <button
           onClick={onBack}
-          className="pointer-events-auto glass-panel hover:bg-white/10 text-white px-5 py-2.5 rounded-full flex items-center gap-3 text-xs font-semibold uppercase tracking-widest transition-all duration-300"
+          className="pointer-events-auto glass-panel hover:bg-white/10 text-white px-5 py-2.5 rounded-full flex items-center gap-3 text-xs font-sans font-semibold uppercase tracking-wider transition-all duration-300"
         >
           <span>← Back to Country</span>
         </button>
@@ -63,13 +63,13 @@ export const LandmarkExperience: React.FC<LandmarkExperienceProps> = ({
       </header>
 
       {/* 3. Central Minimal Editorial Content */}
-      <main className="absolute inset-0 z-20 flex flex-col justify-center px-8 md:px-24 max-w-4xl pointer-events-none">
+      <main className="absolute inset-0 z-20 flex flex-col justify-center px-6 md:px-24 max-w-4xl pointer-events-none">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-sky-400 font-bold mb-4 glass-pill px-4 py-1.5 rounded-full">
+          <span className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-sky-400 font-sans font-semibold mb-4 glass-pill px-4 py-1.5 rounded-full">
             {destination.country && <FlagIcon code={destination.country.code} />}
             <span>
               {destination.region}
@@ -77,38 +77,38 @@ export const LandmarkExperience: React.FC<LandmarkExperienceProps> = ({
             </span>
           </span>
 
-          <h1 className="text-2xl md:text-4xl font-display font-extrabold text-white tracking-tight uppercase mb-6 drop-shadow-sm">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-semibold text-white tracking-tight mb-4 text-shadow-subtle">
             {destination.name}
           </h1>
 
-          <p className="text-xl md:text-2xl font-serif text-slate-200 font-normal leading-relaxed mb-10 max-w-2xl">
+          <p className="text-base sm:text-lg md:text-xl font-sans text-slate-200 font-normal leading-relaxed mb-8 max-w-2xl">
             “{destination.fullDescription || destination.shortDescription}”
           </p>
 
-          <div className="flex items-center gap-4 pointer-events-auto">
+          <div className="flex flex-wrap items-center gap-4 pointer-events-auto">
             <button
               onClick={() => onToggleJourney(destination)}
-              className={`px-8 py-4 rounded-full flex items-center gap-3 text-xs font-semibold uppercase tracking-widest transition-all duration-300 border shadow-xl ${
+              className={`px-7 py-3.5 rounded-full flex items-center gap-3 text-xs font-sans font-semibold uppercase tracking-wider transition-all duration-300 border shadow-xl ${
                 inJourney
                   ? 'bg-sky-400 text-slate-950 border-sky-400 hover:bg-sky-300'
                   : 'glass-panel hover:bg-sky-500/20 text-white border-white/20 hover:border-sky-400/60'
               }`}
             >
-              <span>{inJourney ? '✓ ADDED TO JOURNEY' : '+ ADD TO JOURNEY'}</span>
+              <span>{inJourney ? '✓ Added to Journey' : '+ Add to Journey'}</span>
             </button>
 
             <button
               onClick={onJumpToNext}
-              className="glass-panel hover:bg-sky-500/20 text-white px-8 py-4 rounded-full flex items-center gap-3 text-xs font-semibold uppercase tracking-widest transition-all duration-300 border border-sky-400/40 hover:border-sky-400 shadow-xl"
+              className="glass-panel hover:bg-sky-500/20 text-white px-7 py-3.5 rounded-full flex items-center gap-3 text-xs font-sans font-semibold uppercase tracking-wider transition-all duration-300 border border-sky-400/40 hover:border-sky-400 shadow-xl"
             >
-              <span>PORTAL JUMP →</span>
+              <span>Portal Jump →</span>
             </button>
           </div>
         </motion.div>
       </main>
 
       {/* 4. Bottom Footer Metadata */}
-      <footer className="absolute bottom-0 inset-x-0 z-20 p-8 flex items-center justify-between text-xs font-mono text-slate-400 border-t border-white/10 pointer-events-none">
+      <footer className="absolute bottom-0 inset-x-0 z-20 p-6 md:p-8 flex items-center justify-between text-xs font-mono text-slate-400 border-t border-white/10 pointer-events-none">
         <span>LAT: {destination.latitude ? destination.latitude.toFixed(4) : '35.6595'}°</span>
         <span>LONG: {destination.longitude ? destination.longitude.toFixed(4) : '139.7004'}°</span>
       </footer>

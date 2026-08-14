@@ -191,12 +191,18 @@ export const VisualJourneyBuilder: React.FC<VisualJourneyBuilderProps> = ({
         <span className="text-xs font-mono text-sky-400 uppercase tracking-[0.3em] block">
           PORTAL ITINERARY BUILDER
         </span>
-        <h2 className="text-4xl md:text-6xl font-display font-extrabold text-white uppercase tracking-tight">
-          BUILD YOUR JOURNEY
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-semibold text-white tracking-tight">
+          Your Visual Journey
         </h2>
-        <p className="text-sm font-sans text-slate-400 max-w-lg mx-auto">
-          Create your perfect itinerary.
+        <p className="text-sm md:text-base font-sans text-slate-300 mt-2 max-w-xl mx-auto">
+          Custom route connecting your chosen destinations across the globe.
         </p>
+
+        {journeyDestinations.length > 0 && (
+          <div className="inline-block mt-4 glass-panel px-4 py-2 rounded-full border border-sky-400/30 text-xs font-sans font-medium text-sky-300">
+            {journeyDestinations.length} DESTINATION{journeyDestinations.length > 1 ? 'S' : ''} CONNECTED
+          </div>
+        )}
       </div>
 
       {journeyDestinations.length === 0 ? (
@@ -204,8 +210,8 @@ export const VisualJourneyBuilder: React.FC<VisualJourneyBuilderProps> = ({
           <div className="w-16 h-16 rounded-full bg-sky-500/10 border border-sky-400/30 flex items-center justify-center text-sky-300 text-2xl mx-auto">
             🗺️
           </div>
-          <h3 className="text-xl font-display font-bold text-white uppercase">
-            YOUR JOURNEY IS EMPTY
+          <h3 className="text-2xl font-serif font-semibold text-white">
+            Your Journey is Empty
           </h3>
           <p className="text-xs text-slate-400">
             Explore countries and click the '+' icon on destinations to craft your personal route.
