@@ -1,4 +1,4 @@
-import express from 'express';
+import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import { PrismaClient } from '@prisma/client';
@@ -13,7 +13,7 @@ app.use(cors());
 app.use(express.json());
 
 // Health check endpoint
-app.get('/api/health', async (req, res) => {
+app.get('/api/health', async (req: Request, res: Response) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
     res.json({
@@ -34,7 +34,7 @@ app.get('/api/health', async (req, res) => {
 });
 
 // Auth 1: Register User
-app.post('/api/auth/register', async (req, res) => {
+app.post('/api/auth/register', async (req: Request, res: Response) => {
   try {
     const { name, email, password } = req.body;
     if (!email || !password) {
@@ -62,7 +62,7 @@ app.post('/api/auth/register', async (req, res) => {
 });
 
 // Auth 2: Login User
-app.post('/api/auth/login', async (req, res) => {
+app.post('/api/auth/login', async (req: Request, res: Response) => {
   try {
     const { email, password } = req.body;
     if (!email || !password) {
@@ -86,7 +86,7 @@ app.post('/api/auth/login', async (req, res) => {
 });
 
 // GET all countries
-app.get('/api/countries', async (req, res) => {
+app.get('/api/countries', async (req: Request, res: Response) => {
   try {
     const countries = await prisma.country.findMany({
       include: { destinations: { orderBy: { order: 'asc' } } },
@@ -99,9 +99,9 @@ app.get('/api/countries', async (req, res) => {
 });
 
 // GET single country by slug
-app.get('/api/countries/:slug', async (req, res) => {
+app.get('/api/countries/:slug', async (req: Request, res: Response) => {
   try {
-    const { slug } = req.params;
+    const slug = String(req.params.slug);
     const country = await prisma.country.findUnique({
       where: { slug },
       include: { destinations: { orderBy: { order: 'asc' } } },
@@ -118,10 +118,10 @@ app.get('/api/countries/:slug', async (req, res) => {
 });
 
 // GET all destinations
-app.get('/api/destinations', async (req, res) => {
+app.get('/api/destinations', async (req: Request, res: Response) => {
   try {
-    const { countrySlug } = req.query;
-    const where = countrySlug ? { country: { slug: String(countrySlug) } } : {};
+    const countrySlug = req.query.countrySlug ? String(req.query.countrySlug) : undefined;
+    const where = countrySlug ? { country: { slug: countrySlug } } : {};
     const destinations = await prisma.destination.findMany({
       where,
       include: { country: true },
@@ -134,7 +134,7 @@ app.get('/api/destinations', async (req, res) => {
 });
 
 // GET latest saved journey route from PostgreSQL
-app.get('/api/journeys/latest', async (req, res) => {
+app.get('/api/journeys/latest', async (req: Request, res: Response) => {
   try {
     const dbJourney = await prisma.journey.findFirst({
       orderBy: { createdAt: 'desc' },
@@ -157,7 +157,7 @@ app.get('/api/journeys/latest', async (req, res) => {
 });
 
 // GET all saved journeys from PostgreSQL
-app.get('/api/journeys', async (req, res) => {
+app.get('/api/journeys', async (req: Request, res: Response) => {
   try {
     const dbJourneys = await prisma.journey.findMany({
       orderBy: { createdAt: 'desc' },
@@ -175,7 +175,7 @@ app.get('/api/journeys', async (req, res) => {
 });
 
 // POST save journey route directly to PostgreSQL via Prisma
-app.post('/api/journeys', async (req, res) => {
+app.post('/api/journeys', async (req: Request, res: Response) => {
   try {
     const { destinationIds, destinations, title, userId } = req.body;
 
