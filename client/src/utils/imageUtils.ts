@@ -15,7 +15,7 @@ export const DESTINATION_FALLBACK_IMAGES: Record<string, string> = {
 
   // Scotland
   'edinburgh-castle': 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=90',
-  'isle-of-skye': 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1800&q=90',
+  'isle-of-skye': 'https://images.unsplash.com/photo-1543785734-4b6e564642f8?auto=format&fit=crop&w=1800&q=90',
   'glencoe': 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=90',
   'loch-ness': 'https://images.unsplash.com/photo-1651517114635-988ab76f7053?auto=format&fit=crop&w=1800&q=90',
   'eilean-donan-castle': 'https://images.unsplash.com/photo-1637355366193-7ac9c392e83f?auto=format&fit=crop&w=1800&q=90',

@@ -99,7 +99,7 @@ const countriesData = [
         region: 'Highlands, Scotland',
         shortDescription: 'Famous for dramatic coastal cliffs, volcanic pinnacles, and ancient geological formations.',
         fullDescription: 'Connected to northwest Scotland by bridge, Skye is renowned for the Old Man of Storr.',
-        image: 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1800&q=90',
+        image: 'https://images.unsplash.com/photo-1543785734-4b6e564642f8?auto=format&fit=crop&w=1800&q=90',
         latitude: 57.5359,
         longitude: -6.2263,
         order: 2,
