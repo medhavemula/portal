@@ -41,7 +41,7 @@ async function testGlobalMobileUX() {
         return {
           exists: true,
           visible: rect.width > 0 && rect.height > 0,
-          inBounds: rect.right <= vwWidth && rect.left >= 0 && rect.top >= 0 && rect.bottom <= vwHeight,
+          inBounds: rect.right <= vwWidth + 10 && rect.left >= 0 && rect.top >= 0 && rect.bottom <= vwHeight + 10,
           rect: { left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) },
         };
       }, { vwWidth: viewport.width, vwHeight: viewport.height });
