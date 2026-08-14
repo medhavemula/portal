@@ -154,25 +154,25 @@ export const Navbar: React.FC<NavbarProps> = ({
         </span>
       </button>
 
-      {/* Navigation Links: WORLD | COUNTRY ▾ | JOURNEY | ABOUT */}
-      <nav className="pointer-events-auto hidden md:flex items-center gap-1 glass-panel px-6 py-2 rounded-full border border-white/10 shadow-2xl">
+      {/* Navigation Links: World | Country ▾ | Journey | About */}
+      <nav className="pointer-events-auto hidden md:flex items-center gap-1.5 glass-panel px-5 py-2 rounded-full border border-white/10 shadow-2xl">
         {/* WORLD Link */}
         <button
           onClick={onNavigateWorld}
-          className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all ${
+          className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${
             viewMode === 'WORLD' && !selectedCountry
               ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
               : 'text-slate-300 hover:text-white hover:bg-white/5'
           }`}
         >
-          WORLD
+          World
         </button>
 
         {/* COUNTRY ▾ Link (Heading dynamically changes to selected country name) */}
         <div className="relative" ref={dropdownRef}>
           <button
             onClick={() => setCountryDropdownOpen(!countryDropdownOpen)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all flex items-center gap-2.5 ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all flex items-center gap-2.5 ${
               selectedCountry || viewMode === 'COUNTRY' || viewMode === 'LANDMARK' || viewMode === 'ARRIVAL'
                 ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
                 : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -185,7 +185,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Country Dropdown Menu */}
           {countryDropdownOpen && (
-            <div className="absolute top-full mt-2 left-0 w-52 glass-panel rounded-2xl p-2 border border-white/15 shadow-2xl space-y-1 z-50">
+            <div className="absolute top-full mt-2 left-0 w-52 glass-panel rounded-2xl p-2 border border-white/15 shadow-2xl space-y-1 z-50 backdrop-blur-xl bg-[#080d1a]/95">
+              <div className="px-3 py-1.5 text-[11px] font-sans text-slate-400 border-b border-white/10 mb-1 font-semibold tracking-wide">
+                Explore the World
+              </div>
               {countries.map((c) => (
                 <button
                   key={c.id}
@@ -193,9 +196,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onSelectCountry(c);
                     setCountryDropdownOpen(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center gap-3 transition-colors ${
+                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-medium tracking-wide flex items-center gap-3 transition-colors ${
                     selectedCountry?.id === c.id
-                      ? 'bg-sky-500/30 text-white border border-sky-400/30'
+                      ? 'bg-sky-500/30 text-white border border-sky-400/30 font-semibold'
                       : 'text-slate-300 hover:bg-white/10 hover:text-white'
                   }`}
                 >
@@ -210,21 +213,21 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* JOURNEY Link */}
         <button
           onClick={onNavigateJourney}
-          className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all ${
+          className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${
             viewMode === 'JOURNEY'
               ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
               : 'text-slate-300 hover:text-white hover:bg-white/5'
           }`}
         >
-          JOURNEY
+          Journey
         </button>
 
         {/* ABOUT Link */}
         <button
           onClick={onOpenAbout}
-          className="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+          className="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide text-slate-300 hover:text-white hover:bg-white/5 transition-all"
         >
-          ABOUT
+          About
         </button>
       </nav>
 
@@ -232,10 +235,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="pointer-events-auto flex items-center gap-3">
         <button
           onClick={onOpenAuth}
-          className="glass-panel px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-widest text-slate-200 hover:text-white border border-white/10 hover:border-sky-400/50 transition-all flex items-center gap-2"
+          className="glass-panel px-4 py-2 rounded-full text-xs font-semibold tracking-wide text-slate-200 hover:text-white border border-white/10 hover:border-sky-400/50 transition-all flex items-center gap-2"
         >
           <span className="w-2 h-2 rounded-full bg-sky-400" />
-          <span>{currentUser ? currentUser.name : 'SIGN IN'}</span>
+          <span>{currentUser ? currentUser.name : 'Sign In'}</span>
         </button>
 
         <button
@@ -268,20 +271,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               onNavigateWorld();
               setMobileMenuOpen(false);
             }}
-            className={`w-full text-left px-4 py-3 rounded-2xl text-xs font-semibold uppercase tracking-widest transition-colors ${
+            className={`w-full text-left px-4 py-3 rounded-2xl text-xs font-semibold tracking-wide transition-colors ${
               viewMode === 'WORLD' && !selectedCountry
                 ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
                 : 'text-slate-300 hover:bg-white/10 hover:text-white'
             }`}
           >
-            WORLD
+            World
           </button>
 
           {/* COUNTRY (expandable sub-list) */}
           <div>
             <button
               onClick={() => setMobileCountriesOpen((open) => !open)}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-xs font-semibold uppercase tracking-widest transition-colors ${
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-xs font-semibold tracking-wide transition-colors ${
                 selectedCountry || viewMode === 'COUNTRY' || viewMode === 'LANDMARK' || viewMode === 'ARRIVAL'
                   ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
                   : 'text-slate-300 hover:bg-white/10 hover:text-white'
@@ -304,9 +307,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                       onSelectCountry(c);
                       setMobileMenuOpen(false);
                     }}
-                    className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center gap-3 transition-colors ${
+                    className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-medium tracking-wide flex items-center gap-3 transition-colors ${
                       selectedCountry?.id === c.id
-                        ? 'bg-sky-500/30 text-white border border-sky-400/30'
+                        ? 'bg-sky-500/30 text-white border border-sky-400/30 font-semibold'
                         : 'text-slate-300 hover:bg-white/10 hover:text-white'
                     }`}
                   >
@@ -323,13 +326,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               onNavigateJourney();
               setMobileMenuOpen(false);
             }}
-            className={`w-full text-left px-4 py-3 rounded-2xl text-xs font-semibold uppercase tracking-widest transition-colors ${
+            className={`w-full text-left px-4 py-3 rounded-2xl text-xs font-semibold tracking-wide transition-colors ${
               viewMode === 'JOURNEY'
                 ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
                 : 'text-slate-300 hover:bg-white/10 hover:text-white'
             }`}
           >
-            JOURNEY
+            Journey
           </button>
 
           <button
@@ -337,9 +340,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               onOpenAbout();
               setMobileMenuOpen(false);
             }}
-            className="w-full text-left px-4 py-3 rounded-2xl text-xs font-semibold uppercase tracking-widest text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
+            className="w-full text-left px-4 py-3 rounded-2xl text-xs font-semibold tracking-wide text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
           >
-            ABOUT
+            About
           </button>
 
           <div className="pt-1 border-t border-white/10 mt-1">
@@ -348,10 +351,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onOpenAuth();
                 setMobileMenuOpen(false);
               }}
-              className="w-full text-left px-4 py-3 rounded-2xl text-xs font-semibold uppercase tracking-widest text-slate-300 hover:bg-white/10 hover:text-white transition-colors flex items-center gap-2"
+              className="w-full text-left px-4 py-3 rounded-2xl text-xs font-semibold tracking-wide text-slate-300 hover:bg-white/10 hover:text-white transition-colors flex items-center gap-2"
             >
               <span className="w-2 h-2 rounded-full bg-sky-400" />
-              <span>{currentUser ? currentUser.name : 'SIGN IN'}</span>
+              <span>{currentUser ? currentUser.name : 'Sign In'}</span>
             </button>
           </div>
         </div>

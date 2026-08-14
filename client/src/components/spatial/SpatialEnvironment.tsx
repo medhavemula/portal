@@ -104,11 +104,11 @@ export const SpatialEnvironment: React.FC<SpatialEnvironmentProps> = ({
         >
           <div className="flex items-center gap-3">
             <FlagIcon code={config.code} className="w-5 h-3.5" />
-            <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] text-slate-300 font-semibold">
+            <span className="text-[11px] md:text-xs tracking-wide text-slate-300 font-semibold">
               {config.badgeText}
             </span>
           </div>
-          <div className="hidden md:flex items-center gap-6 text-xs tracking-widest text-slate-400 font-mono">
+          <div className="hidden md:flex items-center gap-6 text-xs tracking-wider text-slate-400 font-mono">
             <span>LAT: {country.latitude.toFixed(4)}°</span>
             <span>LONG: {country.longitude.toFixed(4)}°</span>
           </div>
@@ -125,11 +125,11 @@ export const SpatialEnvironment: React.FC<SpatialEnvironmentProps> = ({
             <div className="relative inline-block mb-3 pointer-events-auto" ref={pickerRef}>
               <button
                 onClick={() => setCountryPickerOpen(!countryPickerOpen)}
-                className="glass-panel hover:bg-sky-500/20 text-sky-300 hover:text-white px-4 py-2 rounded-full text-[11px] md:text-xs font-semibold uppercase tracking-[0.25em] border border-sky-400/40 hover:border-sky-400 transition-all flex items-center gap-2.5 shadow-xl backdrop-blur-md"
+                className="glass-panel hover:bg-sky-500/20 text-sky-300 hover:text-white px-4 py-2 rounded-full text-[11px] md:text-xs font-semibold tracking-wide border border-sky-400/40 hover:border-sky-400 transition-all flex items-center gap-2 shadow-xl backdrop-blur-md"
                 aria-expanded={countryPickerOpen}
                 aria-label="Switch Country"
               >
-                <span>WORLD ENTERED</span>
+                <span>World Entered</span>
                 <span className={`text-[9px] text-sky-400 transition-transform ${countryPickerOpen ? 'rotate-180' : ''}`}>
                   ▼
                 </span>
@@ -138,8 +138,8 @@ export const SpatialEnvironment: React.FC<SpatialEnvironmentProps> = ({
               {/* Futuristic Glass Country Switcher Dropdown */}
               {countryPickerOpen && (
                 <div className="absolute left-0 mt-2 w-64 glass-panel rounded-2xl p-2.5 border border-white/20 shadow-2xl z-50 space-y-1 backdrop-blur-xl bg-[#080d1a]/95">
-                  <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.25em] text-slate-400 border-b border-white/10 mb-1 font-semibold">
-                    EXPLORE THE WORLD
+                  <div className="px-3 py-1.5 text-xs font-sans text-slate-400 border-b border-white/10 mb-1 font-semibold tracking-wide">
+                    Explore the World
                   </div>
                   {countries.map((c) => {
                     const isSelected = c.id === country.id;
@@ -150,9 +150,9 @@ export const SpatialEnvironment: React.FC<SpatialEnvironmentProps> = ({
                           onSelectCountry(c);
                           setCountryPickerOpen(false);
                         }}
-                        className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-between transition-all ${
+                        className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide flex items-center justify-between transition-all ${
                           isSelected
-                            ? 'bg-sky-500/30 text-white border border-sky-400/40 shadow-sm'
+                            ? 'bg-sky-500/30 text-white border border-sky-400/40 font-semibold shadow-sm'
                             : 'text-slate-300 hover:bg-white/10 hover:text-white'
                         }`}
                       >

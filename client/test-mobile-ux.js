@@ -45,7 +45,7 @@ async function testGlobalMobileUX() {
         } catch {
           await page.evaluate(() => {
             const btns = Array.from(document.querySelectorAll('button'));
-            const exploreBtn = btns.find((b) => b.innerText.includes('EXPLORE NOW'));
+            const exploreBtn = btns.find((b) => b.innerText.toLowerCase().includes('explore now'));
             if (exploreBtn) exploreBtn.click();
           });
           await page.waitForSelector('h1', { timeout: 5000 });
@@ -54,7 +54,7 @@ async function testGlobalMobileUX() {
         // 2. Check header visibility (PORTAL logo & Sign In)
         const headerCheck = await page.evaluate(() => {
           const logo = Array.from(document.querySelectorAll('button')).find((b) => b.innerText.includes('PORTAL'));
-          const authBtn = Array.from(document.querySelectorAll('button')).find((b) => b.innerText.includes('SIGN IN') || b.innerText.includes('vemulamedha'));
+          const authBtn = Array.from(document.querySelectorAll('button')).find((b) => b.innerText.toLowerCase().includes('sign in') || b.innerText.includes('vemulamedha'));
           const logoRect = logo ? logo.getBoundingClientRect() : null;
           const authRect = authBtn ? authBtn.getBoundingClientRect() : null;
 
@@ -67,24 +67,24 @@ async function testGlobalMobileUX() {
         console.log(`  [${countrySlug.toUpperCase()}] Header Logo & Sign In Visible: ${headerCheck.logoVisible && headerCheck.authVisible ? 'YES ✓' : 'FAILED ❌'}`);
 
         // 3. Verify WORLD ENTERED ▾ Country Selector Pill
-        const worldEnteredPill = page.locator('button', { hasText: 'WORLD ENTERED' });
+        const worldEnteredPill = page.locator('button', { hasText: /World Entered|WORLD ENTERED/i });
         const isPillVisible = await worldEnteredPill.isVisible();
         const pillText = isPillVisible ? await worldEnteredPill.innerText() : '';
 
-        console.log(`  [${countrySlug.toUpperCase()}] 'WORLD ENTERED ▾' Pill Rendered: ${isPillVisible && pillText.includes('▼') ? 'YES ✓' : 'FAILED ❌'}`);
+        console.log(`  [${countrySlug.toUpperCase()}] 'World Entered ▾' Pill Rendered: ${isPillVisible && pillText.includes('▼') ? 'YES ✓' : 'FAILED ❌'}`);
 
-        // 4. Test clicking WORLD ENTERED ▾ dropdown menu
+        // 4. Test clicking World Entered ▾ dropdown menu
         if (isPillVisible) {
           await worldEnteredPill.click();
           await page.waitForTimeout(500);
         }
 
         const isDropdownVisible = await page.evaluate(() => {
-          const header = Array.from(document.querySelectorAll('div')).find((d) => d.innerText.includes('EXPLORE THE WORLD'));
+          const header = Array.from(document.querySelectorAll('div')).find((d) => d.innerText.toLowerCase().includes('explore the world'));
           return !!header;
         });
 
-        console.log(`  [${countrySlug.toUpperCase()}] 'WORLD ENTERED ▾' Dropdown Menu Rendered: ${isDropdownVisible ? 'YES (Sleek Glass Menu) ✓' : 'FAILED ❌'}`);
+        console.log(`  [${countrySlug.toUpperCase()}] 'World Entered ▾' Dropdown Menu Rendered: ${isDropdownVisible ? 'YES (Sleek Glass Menu) ✓' : 'FAILED ❌'}`);
 
         // 5. Verify Zero Header Collision / Overlap
         const noTextCollision = await page.evaluate(() => {

@@ -274,12 +274,12 @@ export const App: React.FC = () => {
 
           {/* Bottom Country Quick Selector Pills */}
           <div className="pointer-events-auto border-t border-white/10 pt-6 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               {countries.map((c) => (
                 <button
                   key={c.id}
                   onClick={() => handleSelectCountry(c)}
-                  className="glass-panel hover:bg-sky-500/20 text-slate-200 hover:text-white px-4 py-2 rounded-full flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest transition-all border border-white/10 hover:border-sky-400"
+                  className="glass-panel hover:bg-sky-500/20 text-slate-200 hover:text-white px-4 py-2 rounded-full flex items-center gap-2.5 text-xs font-medium tracking-wide transition-all border border-white/10 hover:border-sky-400"
                 >
                   <FlagIcon code={c.code} />
                   <span>{c.name}</span>
@@ -288,7 +288,7 @@ export const App: React.FC = () => {
               ))}
             </div>
 
-            <span className="hidden lg:inline text-[11px] font-mono text-slate-500 uppercase tracking-widest">
+            <span className="hidden lg:inline text-[11px] font-mono text-slate-400 tracking-wider">
               5 COUNTRIES • 25 REAL DESTINATIONS
             </span>
           </div>
