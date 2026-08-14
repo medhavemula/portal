@@ -303,12 +303,8 @@ export const App: React.FC = () => {
             countries={countries}
             onSelectCountry={handleSelectCountry}
             onExploreClick={() => {
-              const isDesktop = window.innerWidth >= 768;
-              const targetId = isDesktop
-                ? 'discover-grid'
-                : (document.getElementById('discover-cards-carousel') ? 'discover-cards-carousel' : 'discover-grid');
-              const targetEl = document.getElementById(targetId) || document.getElementById('discover-grid');
-              if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              const cardsEl = document.getElementById('discover-cards-carousel') || document.getElementById('discover-grid');
+              if (cardsEl) cardsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
           />
 
