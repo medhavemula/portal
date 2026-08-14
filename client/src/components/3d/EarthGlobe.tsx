@@ -131,7 +131,9 @@ const RealisticEarth: React.FC<EarthProps & { textures: EarthTextureSet }> = ({
   const cloudsRef = useRef<THREE.Mesh>(null!);
   const atmosphereRef = useRef<THREE.Mesh>(null!);
   const groupRef = useRef<THREE.Group>(null!);
-  const { camera } = useThree();
+  const { camera, size } = useThree();
+  const isMobile = size.width < 768;
+  const globeScale = isMobile ? 0.73 : 1.0;
 
   const atmosphereMaterial = useMemo(() => createAtmosphereMaterial(), []);
 
@@ -273,7 +275,7 @@ const RealisticEarth: React.FC<EarthProps & { textures: EarthTextureSet }> = ({
   }, [navigationTarget, arrivalStage, viewMode, camera, onStageChange]);
 
   return (
-    <group ref={groupRef} position={[0.75, 0, 0]}>
+    <group ref={groupRef} scale={globeScale}>
       <ambientLight intensity={0.4} />
       <directionalLight position={[8, 4, 6]} intensity={2.4} color="#fffbeb" />
       <pointLight position={[-10, -5, -6]} intensity={0.2} color="#38bdf8" />
