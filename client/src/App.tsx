@@ -251,7 +251,7 @@ export const App: React.FC = () => {
               <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-wider text-sky-400 font-semibold block">
                 Interactive 3D Spatial Experience
               </span>
-              <h1 className="text-2xl sm:text-4xl md:text-5xl font-serif text-white tracking-tight font-semibold leading-tight text-shadow-subtle">
+              <h1 className="text-[28px] xs:text-3xl sm:text-4xl md:text-5xl font-serif text-white tracking-tight font-semibold leading-[1.15] text-shadow-subtle">
                 Explore the World.<br />
                 <span className="text-sky-300 font-normal italic">Beyond Maps.</span>
               </h1>
