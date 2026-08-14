@@ -98,17 +98,17 @@ export const DiscoverDestinationsGrid: React.FC<DiscoverDestinationsGridProps> =
   };
 
   return (
-    <section id="discover-grid" className="w-full py-16 px-4 md:px-8 max-w-7xl mx-auto">
+    <section id="discover-grid" className="w-full pt-3 sm:pt-6 md:pt-8 pb-6 sm:pb-8 md:pb-12 px-4 md:px-8 max-w-7xl mx-auto scroll-mt-14 sm:scroll-mt-18 md:scroll-mt-22">
       {/* Header matching reference image: DISCOVER [COUNTRY] */}
-      <div className="flex items-end justify-between mb-10 border-b border-white/10 pb-6">
+      <div className="flex items-end justify-between mb-4 sm:mb-6 border-b border-white/10 pb-3 sm:pb-4">
         <div>
-          <span className="text-xs font-sans font-semibold text-sky-400 tracking-wider uppercase block mb-2">
+          <span className="text-[11px] sm:text-xs font-sans font-semibold text-sky-400 tracking-wider uppercase block mb-1">
             Curated Exploration
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-semibold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-serif font-semibold text-white tracking-tight">
             Discover {country.name}
           </h2>
-          <p className="text-sm md:text-base font-sans text-slate-300 mt-2 max-w-xl">
+          <p className="text-xs sm:text-sm md:text-base font-sans text-slate-300 mt-1 max-w-xl">
             Iconic landmarks and historic places defining {country.name}.
           </p>
         </div>
@@ -135,7 +135,7 @@ export const DiscoverDestinationsGrid: React.FC<DiscoverDestinationsGridProps> =
       {/* Editorial Horizontal Destination Cards */}
       <div
         ref={scrollRef}
-        className="flex gap-6 overflow-x-auto pb-8 scrollbar-none snap-x snap-mandatory"
+        className="flex gap-4 sm:gap-6 overflow-x-auto pb-4 sm:pb-6 scrollbar-none snap-x snap-mandatory"
         style={{ scrollbarWidth: 'none' }}
       >
         {destinations.map((dest, idx) => (

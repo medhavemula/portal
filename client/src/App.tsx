@@ -304,7 +304,7 @@ export const App: React.FC = () => {
             onSelectCountry={handleSelectCountry}
             onExploreClick={() => {
               const gridEl = document.getElementById('discover-grid');
-              if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth' });
+              if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
           />
 

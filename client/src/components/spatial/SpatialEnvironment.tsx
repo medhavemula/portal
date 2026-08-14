@@ -177,6 +177,7 @@ export const SpatialEnvironment: React.FC<SpatialEnvironmentProps> = ({
 
             {/* Action CTA */}
             <motion.button
+              id="explore-country-btn"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
               onClick={onExploreClick}
