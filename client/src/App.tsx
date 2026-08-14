@@ -239,9 +239,9 @@ export const App: React.FC = () => {
 
       {/* VIEWMODE 1: WORLD (Unified Responsive Home Page UI Structure) */}
       {viewMode === 'WORLD' && (
-        <div className="relative w-full h-screen overflow-hidden z-20 pointer-events-none flex flex-col justify-between p-4 pt-16 pb-4 sm:p-8 sm:pt-24 md:p-16">
-          {/* Top-Left Editorial Hero Container */}
-          <div className="max-w-xs sm:max-w-md mt-2 sm:mt-4 pointer-events-auto">
+        <div className="relative w-full h-screen overflow-hidden z-20 pointer-events-none flex flex-col justify-between p-3 pt-12 pb-3 sm:p-8 sm:pt-24 md:p-16">
+          {/* Middle-Left Editorial Hero Container */}
+          <div className="max-w-[280px] xs:max-w-xs sm:max-w-md my-auto pointer-events-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -263,7 +263,7 @@ export const App: React.FC = () => {
               <div className="pt-1 sm:pt-2">
                 <button
                   onClick={() => handleSelectCountry(countries[0])}
-                  className="px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-white/10 hover:bg-sky-500/20 text-white font-semibold text-xs font-sans tracking-wide border border-white/20 hover:border-sky-400/60 shadow-2xl transition-all flex items-center gap-2.5 group"
+                  className="px-4 py-2 sm:px-6 sm:py-3 rounded-full bg-white/10 hover:bg-sky-500/20 text-white font-semibold text-[11px] sm:text-xs font-sans tracking-wide border border-white/20 hover:border-sky-400/60 shadow-2xl transition-all flex items-center gap-2.5 group"
                 >
                   <span>Explore Now</span>
                   <span className="group-hover:translate-x-1 transition-transform">→</span>
@@ -273,13 +273,13 @@ export const App: React.FC = () => {
           </div>
 
           {/* Bottom Country Quick Selector Pills & Metadata Bar */}
-          <div className="pointer-events-auto border-t border-white/10 pt-3 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="pointer-events-auto border-t border-white/10 pt-2.5 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-3">
               {countries.map((c) => (
                 <button
                   key={c.id}
                   onClick={() => handleSelectCountry(c)}
-                  className="glass-panel hover:bg-sky-500/20 text-slate-200 hover:text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full flex items-center gap-2 text-xs font-medium tracking-wide transition-all border border-white/10 hover:border-sky-400"
+                  className="glass-panel hover:bg-sky-500/20 text-slate-200 hover:text-white px-2.5 py-1 sm:px-4 sm:py-2 rounded-full flex items-center gap-1.5 text-[11px] sm:text-xs font-medium tracking-wide transition-all border border-white/10 hover:border-sky-400"
                 >
                   <FlagIcon code={c.code} />
                   <span>{c.name}</span>
@@ -288,7 +288,7 @@ export const App: React.FC = () => {
               ))}
             </div>
 
-            <span className="text-[10px] sm:text-[11px] font-mono text-slate-400 tracking-wider text-center sm:text-right">
+            <span className="text-[9.5px] sm:text-[11px] font-mono text-slate-400 tracking-wider text-center sm:text-right">
               5 COUNTRIES • 25 REAL DESTINATIONS
             </span>
           </div>
