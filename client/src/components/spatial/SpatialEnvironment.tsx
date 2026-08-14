@@ -75,7 +75,7 @@ export const SpatialEnvironment: React.FC<SpatialEnvironmentProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-screen overflow-hidden bg-[#06070a] select-none cursor-default"
+      className="relative w-full h-screen h-[100dvh] overflow-hidden bg-[#06070a] select-none cursor-default"
     >
       {/* 1. BACKGROUND LAYER: High-Res Spatial Photo Backdrop */}
       <div

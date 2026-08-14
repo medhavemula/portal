@@ -134,8 +134,9 @@ export const DiscoverDestinationsGrid: React.FC<DiscoverDestinationsGridProps> =
 
       {/* Editorial Horizontal Destination Cards */}
       <div
+        id="discover-cards-carousel"
         ref={scrollRef}
-        className="flex gap-4 sm:gap-6 overflow-x-auto pb-4 sm:pb-6 scrollbar-none snap-x snap-mandatory"
+        className="flex gap-4 sm:gap-6 overflow-x-auto pb-4 sm:pb-6 scrollbar-none snap-x snap-mandatory scroll-mt-16 sm:scroll-mt-20 md:scroll-mt-24"
         style={{ scrollbarWidth: 'none' }}
       >
         {destinations.map((dest, idx) => (
