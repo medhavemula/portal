@@ -1,6 +1,8 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import path from 'path';
+import fs from 'fs';
 import { PrismaClient } from '@prisma/client';
 
 dotenv.config();
@@ -179,22 +181,37 @@ app.post('/api/journeys', async (req: Request, res: Response) => {
   try {
     const { destinationIds, destinations, title, userId } = req.body;
 
-    const ids = Array.isArray(destinationIds)
+    const rawIds = Array.isArray(destinationIds)
       ? destinationIds
       : Array.isArray(destinations)
-      ? destinations.map((d: any) => d.id)
+      ? destinations.map((d: any) => d.id || d.slug)
       : [];
 
-    if (ids.length === 0) {
+    if (rawIds.length === 0) {
       return res.status(400).json({ error: 'destinationIds must be a non-empty array' });
     }
+
+    // Resolve raw IDs/slugs to actual PostgreSQL Destination IDs
+    const allDbDestinations = await prisma.destination.findMany();
+    const resolvedDestinationIds: string[] = [];
+
+    for (const rawId of rawIds) {
+      const match = allDbDestinations.find(
+        (d) => d.id === rawId || d.slug === rawId || d.slug === String(rawId).replace(/^dest-/, '')
+      );
+      if (match) {
+        resolvedDestinationIds.push(match.id);
+      }
+    }
+
+    const idsToCreate = resolvedDestinationIds.length > 0 ? resolvedDestinationIds : rawIds;
 
     const journey = await prisma.journey.create({
       data: {
         title: title || 'My Portal Journey',
         userId: userId || undefined,
         journeyDestinations: {
-          create: ids.map((id: string, index: number) => ({
+          create: idsToCreate.map((id: string, index: number) => ({
             destinationId: id,
             order: index + 1,
           })),
@@ -213,6 +230,17 @@ app.post('/api/journeys', async (req: Request, res: Response) => {
     res.status(500).json({ error: 'Database Error: ' + (error?.message || 'Failed to save journey to PostgreSQL') });
   }
 });
+
+// Serve compiled static React app if client/dist exists (for single Render web service deployments)
+const clientDistPath = path.join(__dirname, '../../client/dist');
+if (fs.existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+  app.get('*', (req: Request, res: Response) => {
+    if (!req.path.startsWith('/api')) {
+      res.sendFile(path.join(clientDistPath, 'index.html'));
+    }
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`PORTAL Express API running on http://localhost:${PORT}`);

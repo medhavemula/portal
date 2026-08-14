@@ -4,6 +4,8 @@ import { Destination } from '../../types';
 import { useReliableImageUrl } from '../../utils/imageUtils';
 import { FlagIcon } from '../navigation/Navbar';
 
+import { getApiUrl } from '../../utils/api';
+
 interface VisualJourneyBuilderProps {
   journeyDestinations: Destination[];
   onRemoveDestination: (id: string) => void;
@@ -140,7 +142,7 @@ export const VisualJourneyBuilder: React.FC<VisualJourneyBuilderProps> = ({
 
     try {
       const destinationIds = journeyDestinations.map((d) => d.id);
-      const res = await fetch('/api/journeys', {
+      const res = await fetch(getApiUrl('/api/journeys'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

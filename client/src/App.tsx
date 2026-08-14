@@ -12,6 +12,7 @@ import { AuthModal } from './components/auth/AuthModal';
 import { PORTAL_COUNTRIES } from './data/portalData';
 import { Country, Destination, ArrivalStage, ViewMode } from './types';
 import { attachCountryRefs, flattenDestinations } from './utils/normalizeCountries';
+import { getApiUrl } from './utils/api';
 
 const JOURNEY_STORAGE_KEY = 'portal:journey:v1';
 
@@ -38,7 +39,7 @@ export const App: React.FC = () => {
 
   // 1. Fetch countries & destinations from REST API backend
   useEffect(() => {
-    fetch('/api/countries')
+    fetch(getApiUrl('/api/countries'))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && Array.isArray(data) && data.length > 0) {
@@ -54,23 +55,24 @@ export const App: React.FC = () => {
   useEffect(() => {
     async function restoreBackendJourney() {
       try {
-        const res = await fetch('/api/journeys/latest');
+        const res = await fetch(getApiUrl('/api/journeys/latest'));
         if (res.ok) {
           const data = await res.json();
           const lookup = flattenDestinations(countries);
-          const allDests = Array.from(lookup.values());
 
           if (data) {
             let restored: Destination[] = [];
             if (Array.isArray(data.journeyDestinations) && data.journeyDestinations.length > 0) {
               restored = data.journeyDestinations
-                .map((jd: any) => lookup.get(jd.destinationId) || jd.destination)
+                .map((jd: any) =>
+                  lookup.get(jd.destinationId) ||
+                  lookup.get(jd.destination?.slug) ||
+                  lookup.get(jd.destination?.id) ||
+                  jd.destination
+                )
                 .filter(Boolean);
             } else if (Array.isArray(data.destinations) && data.destinations.length > 0) {
-              restored = data.destinations.map((d: any) => {
-                const match = lookup.get(d.id);
-                return match || d;
-              });
+              restored = data.destinations.map((d: any) => lookup.get(d.id) || lookup.get(d.slug) || d);
             } else if (Array.isArray(data.destinationIds) && data.destinationIds.length > 0) {
               restored = data.destinationIds
                 .map((id: string) => lookup.get(id))
@@ -103,7 +105,7 @@ export const App: React.FC = () => {
   // Load journey from backend API on demand
   const handleLoadJourney = async (): Promise<{ ok: boolean; message: string }> => {
     try {
-      const res = await fetch('/api/journeys/latest');
+      const res = await fetch(getApiUrl('/api/journeys/latest'));
       if (!res.ok) {
         return { ok: false, message: 'No saved journey found on the server yet.' };
       }
@@ -114,10 +116,15 @@ export const App: React.FC = () => {
       if (Array.isArray(data.journeyDestinations) && data.journeyDestinations.length > 0) {
         restored = data.journeyDestinations
           .sort((a: any, b: any) => (a.order || 0) - (b.order || 0))
-          .map((jd: any) => lookup.get(jd.destinationId) || jd.destination)
+          .map((jd: any) =>
+            lookup.get(jd.destinationId) ||
+            lookup.get(jd.destination?.slug) ||
+            lookup.get(jd.destination?.id) ||
+            jd.destination
+          )
           .filter(Boolean);
       } else if (Array.isArray(data.destinations) && data.destinations.length > 0) {
-        restored = data.destinations.map((d: any) => lookup.get(d.id) || d);
+        restored = data.destinations.map((d: any) => lookup.get(d.id) || lookup.get(d.slug) || d);
       } else if (Array.isArray(data.destinationIds) && data.destinationIds.length > 0) {
         restored = data.destinationIds.map((id: string) => lookup.get(id)).filter(Boolean) as Destination[];
       }
