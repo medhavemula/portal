@@ -140,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     : 'COUNTRY';
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 px-8 py-6 flex items-center justify-between pointer-events-none">
+    <header className="fixed top-0 inset-x-0 z-40 px-4 py-4 md:px-8 md:py-6 flex items-center justify-between pointer-events-none">
       {/* Brand Logo (Resets to neutral World view) */}
       <button
         onClick={onNavigateWorld}

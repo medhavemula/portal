@@ -300,6 +300,8 @@ export const App: React.FC = () => {
         <div className="relative w-full z-20">
           <SpatialEnvironment
             country={selectedCountry}
+            countries={countries}
+            onSelectCountry={handleSelectCountry}
             onExploreClick={() => {
               const gridEl = document.getElementById('discover-grid');
               if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth' });
